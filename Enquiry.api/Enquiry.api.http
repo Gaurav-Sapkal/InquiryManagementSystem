@@ -1,0 +1,6 @@
+@Enquiry.api_HostAddress = http://localhost:5217
+
+GET {{Enquiry.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

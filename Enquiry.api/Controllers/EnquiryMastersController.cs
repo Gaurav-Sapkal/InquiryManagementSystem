@@ -75,13 +75,23 @@ namespace Enquiry.api.Controllers
         // POST: api/EnquiryMasters
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<EnquiryMaster>> PostEnquiryMaster(EnquiryMaster enquiryMaster)
-        {
-            _context.EnquiryMasters.Add(enquiryMaster);
-            await _context.SaveChangesAsync();
+  public async Task<ActionResult<EnquiryMaster>>
+PostEnquiryMaster(
+    EnquiryMaster enquiryMaster)
+{
+    enquiryMaster.CreatedDate =
+        DateTime.Now;
 
-            return CreatedAtAction("GetEnquiryMaster", new { id = enquiryMaster.EnquiryId }, enquiryMaster);
-        }
+    enquiryMaster.Status =
+        "Pending";
+
+    _context.EnquiryMasters
+            .Add(enquiryMaster);
+
+    await _context.SaveChangesAsync();
+
+    return Ok(enquiryMaster);
+}
 
         // DELETE: api/EnquiryMasters/5
         [HttpDelete("{id}")]
